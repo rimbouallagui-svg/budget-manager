@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.budget.controller.vueprincipalcontroller"
+            prefWidth="1200" prefHeight="800">
+
+    <top>
+        <MenuBar BorderPane.alignment="CENTER">
+            <Menu text="Fichier">
+                <MenuItem text="Nouveau Budget" />
+                <MenuItem text="Exporter" />
+                <MenuItem text="Quitter" onAction="#quitterApplication" />
+            </Menu>
+            <Menu text="Vue">
+                <MenuItem text="Tableau de bord" onAction="#afficherDashboard" />
+                <MenuItem text="Transactions" onAction="#afficherTransactions" />
+                <MenuItem text="Objectifs" onAction="#afficherObjectifs" />
+            </Menu>
+            <Menu text="Compte">
+                <MenuItem text="Profil" onAction="#afficherProfil" />
+                <MenuItem text="Déconnexion" onAction="#deconnecter" />
+            </Menu>
+        </MenuBar>
+    </top>
+
+    <left>
+        <VBox spacing="10" style="-fx-padding: 10; -fx-background-color: #f5f5f5;">
+            <Button fx:id="btnDashboard"
+                    onAction="#afficherDashboard"
+                    text="Tableau de bord"
+                    style="-fx-font-size: 14; -fx-pref-width: 150;" />
+
+            <Button fx:id="btnTransactions"
+                    onAction="#afficherTransactions"
+                    text="Transactions"
+                    style="-fx-font-size: 14; -fx-pref-width: 150;" />
+
+            <Button fx:id="btnObjectifs"
+                    onAction="#afficherObjectifs"
+                    text="Objectifs"
+                    style="-fx-font-size: 14; -fx-pref-width: 150;" />
+
+            <Button fx:id="btnFamille"
+                    onAction="#afficherFamille"
+                    text="Budget familial"
+                    style="-fx-font-size: 14; -fx-pref-width: 150;" />
+
+            <Button fx:id="btnRapports"
+                    onAction="#afficherRapports"
+                    text="Rapports"
+                    style="-fx-font-size: 14; -fx-pref-width: 150;" />
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane>
+            <VBox spacing="20" style="-fx-padding: 20;">
+
+                <HBox spacing="20">
+                    <VBox style="-fx-background-color: #f0f0f0; -fx-padding: 15; -fx-border-radius: 5; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 14;" text="Solde actuel" />
+                        <Label fx:id="labelSolde" style="-fx-font-size: 24; -fx-text-fill: #2ecc71;" text="0.00 €" />
+                    </VBox>
+
+                    <VBox style="-fx-background-color: #f0f0f0; -fx-padding: 15; -fx-border-radius: 5; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 14;" text="Revenus mensuels" />
+                        <Label fx:id="labelRevenus" style="-fx-font-size: 18; -fx-text-fill: #27ae60;" text="0.00 €" />
+                    </VBox>
+
+                    <VBox style="-fx-background-color: #f0f0f0; -fx-padding: 15; -fx-border-radius: 5; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 14;" text="Dépenses mensuelles" />
+                        <Label fx:id="labelDepenses" style="-fx-font-size: 18; -fx-text-fill: #c0392b;" text="0.00 €" />
+                    </VBox>
+
+                    <VBox style="-fx-background-color: #f0f0f0; -fx-padding: 15; -fx-border-radius: 5; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 14;" text="Économies" />
+                        <Label fx:id="labelEconomies" style="-fx-font-size: 18; -fx-text-fill: #3498db;" text="0.00 €" />
+                    </VBox>
+                </HBox>
+
+
+                <PieChart fx:id="chartDepenses"
+                          title="Répartition des dépenses"
+                          legendVisible="true"
+                          labelsVisible="true"
+                          prefHeight="300" />
+
+
+                <VBox spacing="10">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 16;" text="Objectifs en cours" />
+                        <Button text="+" style="-fx-background-color: #27ae60; -fx-text-fill: white;"
+                                onAction="#ajouterObjectif" />
+                    </HBox>
+
+                    <TableView fx:id="tableObjectifs" prefHeight="200">
+                        <columns>
+                            <TableColumn fx:id="colNomObjectif" text="Nom" prefWidth="200" />
+                            <TableColumn fx:id="colMontantObjectif" text="Montant" prefWidth="150" />
+                            <TableColumn fx:id="colProgression" text="Progression" prefWidth="150" />
+                            <TableColumn fx:id="colDateCible" text="Date cible" prefWidth="150" />
+                            <TableColumn fx:id="colActions" text="Actions" prefWidth="100" />
+                        </columns>
+                    </TableView>
+                </VBox>
+
+
+                <VBox spacing="10">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 16;" text="Dernières transactions" />
+                        <Button text="Voir tout" onAction="#afficherTransactions" />
+                    </HBox>
+
+                    <TableView fx:id="tableTransactions" prefHeight="150">
+                        <columns>
+                            <TableColumn fx:id="colDate" text="Date" prefWidth="150" />
+                            <TableColumn fx:id="colDescription" text="Description" prefWidth="250" />
+                            <TableColumn fx:id="colCategorie" text="Catégorie" prefWidth="150" />
+                            <TableColumn fx:id="colMontant" text="Montant" prefWidth="150" />
+                        </columns>
+                    </TableView>
+                </VBox>
+            </VBox>
+        </StackPane>
+    </center>
+
+    <bottom>
+        <HBox style="-fx-padding: 10; -fx-background-color: #f5f5f5;" alignment="CENTER">
+            <Label fx:id="labelStatus" text="Connecté en tant que: " />
+        </HBox>
+    </bottom>
+</BorderPane>

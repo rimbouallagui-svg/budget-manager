@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<DialogPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.budget.controller.formulaireobjectifcontroller"
+            prefWidth="500"
+            prefHeight="600">
+
+    <headerText>
+        Créer un nouvel objectif
+    </headerText>
+
+    <content>
+        <VBox spacing="15" style="-fx-padding: 10;">
+            <VBox spacing="5">
+                <Label text="Type d'objectif:" style="-fx-font-weight: bold;"/>
+            </VBox>
+
+
+            <CheckBox fx:id="checkEpargne" text="Épargne" />
+            <CheckBox fx:id="checkInvestissement" text="Investissement" />
+            <CheckBox fx:id="checkDette" text="Dette" />
+
+            <VBox spacing="5">
+                <Label text="Nom de l'objectif" />
+                <TextField fx:id="fieldNom" promptText="Ex: Achat voiture, Vacances..." />
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Montant cible (€)" />
+                <TextField fx:id="fieldMontantCible" promptText="0.00" />
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Date cible" />
+                <DatePicker fx:id="dateCible" />
+            </VBox>
+
+
+            <VBox fx:id="panelEpargne" spacing="5" visible="false">
+                <Label text="Taux d'épargne mensuel (%)" />
+                <TextField fx:id="fieldTauxEpargne" promptText="Ex: 10" />
+            </VBox>
+
+            <VBox fx:id="panelDette" spacing="5" visible="false">
+                <Label text="Créancier" />
+                <TextField fx:id="fieldCreancier" promptText="Ex: Banque, Ami..." />
+                <Label text="Taux d'intérêt (%)" />
+                <TextField fx:id="fieldTauxInteret" promptText="Ex: 5" />
+            </VBox>
+
+            <VBox fx:id="panelInvestissement" spacing="5" visible="false">
+                <Label text="Type d'investissement" />
+                <ComboBox fx:id="comboTypeInvestissement" promptText="Sélectionnez..." />
+                <Label text="Rendement attendu (%)" />
+                <TextField fx:id="fieldRendement" promptText="Ex: 7" />
+            </VBox>
+        </VBox>
+    </content>
+
+
+    <buttonTypes>
+        <ButtonType text="Annuler" buttonData="CANCEL_CLOSE" />
+        <ButtonType text="Créer" buttonData="OK_DONE" />
+    </buttonTypes>
+</DialogPane>
